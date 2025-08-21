@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIBA Winners Section</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <section class="siba-winners-section">
+        <div class="container">
+            <!-- Section Title -->
+            <div class="section-header">
+                <h2 class="section-title">Few Past SIBA Winners</h2>
+            </div>
+
+            <!-- Search & Filter Controls -->
+            <div class="search-filter-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search winners..." class="search-input">
+                    <div class="search-icon">⌕</div>
+                </div>
+                
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all" data-type="all">All</button>
+                    <button class="filter-tab" data-filter="2024" data-type="year">2024</button>
+                    <button class="filter-tab" data-filter="2023" data-type="year">2023</button>
+                    <button class="filter-tab" data-filter="2022" data-type="year">2022</button>
+                </div>
+                
+                <select class="industry-select" id="industryFilter">
+                    <option value="all">All Industries</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="FMCG">FMCG</option>
+                    <option value="AgriTech">AgriTech</option>
+                    <option value="Education">Education</option>
+                    <option value="Aerospace">Aerospace</option>
+                    <option value="Emerging Technology & AI">Emerging Technology & AI</option>
+                    <option value="Clean Energy">Clean Energy</option>
+                    <option value="Logistics">Logistics</option>
+                    <option value="EduTech">EduTech</option>
+                    <option value="Automotive">Automotive</option>
+                    <option value="Aviation">Aviation</option>
+                    <option value="Manufacturing">Manufacturing</option>
+                    <option value="Media and Entertainment">Media and Entertainment</option>
+                    <option value="Retail">Retail</option>
+                    <option value="Infrastructure">Infrastructure</option>
+                    <option value="EdTech">EdTech</option>
+                    <option value="Entrepreneurship Enabler">Entrepreneurship Enabler</option>
+                    <option value="Food and Agriculture">Food and Agriculture</option>
+                    <option value="Global Markets Expansion">Global Markets Expansion</option>
+                    <option value="Transformational Leadership">Transformational Leadership</option>
+                </select>
+            </div>
+
+            <!-- Results Counter -->
+            <div class="results-info">
+                Showing <span id="visibleCount">8</span> of <span id="totalCount">32</span> winners
+            </div>
+
+            <!-- Winners Grid -->
+            <div class="winners-grid" id="winnersGrid">
+                <!-- Winners will be rendered here by JavaScript -->
+            </div>
+
+            <!-- Show More Button -->
+            <div class="show-more-container" id="showMoreContainer">
+                <button class="show-more-btn" id="showMoreBtn">
+                    <span class="btn-text">Show More Winners</span>
+                    <div class="btn-icon">↓</div>
+                </button>
+            </div>
+
+            <!-- Show Less Button -->
+            <div class="show-less-container" id="showLessContainer" style="display: none;">
+                <button class="show-less-btn" id="showLessBtn">
+                    <span class="btn-text">Show Less</span>
+                    <div class="btn-icon">↑</div>
+                </button>
+            </div>
+
+            <!-- No Results Message -->
+            <div class="no-results" id="noResults" style="display: none;">
+                <div class="no-results-content">
+                    <h3>No winners found</h3>
+                    <p>Try adjusting your filters to see more results</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        :root {
+            --primary-gold: #DAA628;
+            --secondary-gold: #BF953F;
+            --tertiary-gold: #B8860B;
+            --accent-gold: #F4D03F;
+            --dark-bg: #0a0a0a;
+            --card-bg: rgba(20, 20, 20, 0.8);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.85);
+            --text-muted: rgba(255, 255, 255, 0.65);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --hover-bg: rgba(218, 166, 40, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .siba-winners-section {
+            padding: clamp(80px, 10vw, 120px) 0;
+            background: var(--dark-bg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 clamp(20px, 4vw, 40px);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-gold), var(--secondary-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 16px;
+        }
+
+        .search-filter-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 280px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 50px 16px 20px;
+            background: transparent;
+            border: 1px solid rgba(218, 166, 40, 0.3);
+            border-radius: 50px;
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-gold);
+            background: rgba(218, 166, 40, 0.05);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary-gold);
+            font-size: 16px;
+            pointer-events: none;
+        }
+
+        .filter-tabs {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50px;
+            padding: 4px;
+            border: 1px solid rgba(218, 166, 40, 0.2);
+        }
+
+        .filter-tab {
+            padding: 12px 20px;
+            background: transparent;
+            border: none;
+            border-radius: 50px;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 60px;
+        }
+
+        .filter-tab:hover {
+            color: var(--text-primary);
+            background: rgba(218, 166, 40, 0.1);
+        }
+
+        .filter-tab.active {
+            background: var(--primary-gold);
+            color: var(--dark-bg);
+            font-weight: 600;
+        }
+
+        .industry-select {
+            padding: 14px 20px;
+            background: transparent;
+            border: 1px solid rgba(218, 166, 40, 0.3);
+            border-radius: 50px;
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            min-width: 160px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .industry-select:focus {
+            border-color: var(--primary-gold);
+            background: rgba(218, 166, 40, 0.05);
+        }
+
+        .industry-select option {
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            padding: 8px;
+        }
+
+        .results-info {
+            text-align: center;
+            margin-bottom: 32px;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .results-info span {
+            color: var(--primary-gold);
+            font-weight: 600;
+        }
+
+        .winners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .winner-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .winner-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-gold);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .winner-card.hidden {
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+        }
+
+        .winner-image {
+            width: 100%;
+            height: 250px;
+            background: var(--dark-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .winner-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .winner-card:hover .winner-image img {
+            transform: scale(1.05);
+        }
+
+        .winner-info {
+            padding: 20px;
+        }
+
+        .winner-category {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary-gold);
+            margin-bottom: 8px;
+        }
+
+        .winner-name {
+            font-size: 18px;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary-gold), var(--accent-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.3;
+        }
+
+        .winner-year {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .show-more-container, .show-less-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 48px;
+        }
+
+        .show-more-btn, .show-less-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 32px;
+            background: transparent;
+            border: 1px solid var(--primary-gold);
+            border-radius: 50px;
+            color: var(--primary-gold);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .show-more-btn:hover, .show-less-btn:hover {
+            background: var(--primary-gold);
+            color: var(--dark-bg);
+            transform: translateY(-2px);
+        }
+
+        .show-more-btn:hover .btn-icon, .show-less-btn:hover .btn-icon {
+            transform: translateY(2px);
+        }
+
+        .btn-icon {
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+
+        /* Loading Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .winner-card.animate-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-secondary);
+        }
+
+        .no-results h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .no-results p {
+            font-size: 16px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .search-filter-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .search-box {
+                min-width: 100%;
+                max-width: 320px;
+            }
+
+            .filter-tabs {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .industry-select {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .winners-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .filter-tabs {
+                flex-wrap: wrap;
+                gap: 8px;
+                padding: 8px;
+            }
+            
+            .filter-tab {
+                padding: 10px 16px;
+                min-width: auto;
+                flex: 1;
+            }
+
+            .winners-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <script>
+        // SIBA Winners Data Array
+        const winnersData = [
+            { name: "Dr. Krishna Ella & Mrs. Suchitra Ella", category: "Healthcare", image: "img/company/1.png", year: 2024 },
+            { name: "Mr.Pradeep Cholayil", category: "FMCG", image: "img/company/2.png", year: 2024 },
+            { name: "Mr.KrishnaKumar", category: "AgriTech", image: "img/company/3.png", year: 2024 },
+            { name: "Mr.Praveen K Pula", category: "Education", image: "img/company/4.png", year: 2024 },
+            { name: "Mr.Srinivas Reddy", category: "Aerospace", image: "img/company/6.png", year: 2023 },
+            { name: "Mr. Chaitanya Peddi", category: "Emerging Technology & AI", image: "img/company/7.png", year: 2023 },
+            { name: "Mr. Vamsi Gaddam", category: "Clean Energy", image: "img/company/8.png", year: 2023 },
+            { name: "Dr.S Xavier Britto", category: "Logistics", image: "img/company/9.png", year: 2023 },
+            { name: "Mr. Varun Jain", category: "EduTech", image: "img/company/10.png", year: 2023 },
+            { name: "Mr. Pawan Chandana", category: "Aerospace", image: "img/company/11.png", year: 2023 },
+            { name: "Dr.Regeena Murli", category: "Education", image: "img/company/12.png", year: 2022 },
+            { name: "Mr. Prem Kumar", category: "Emerging Technology & AI", image: "img/company/13.png", year: 2022 },
+            { name: "Mr.Jay Vijayan", category: "Automotive", image: "img/company/14.png", year: 2022 },
+            { name: "Ms. Kanika Tekriwal", category: "Aviation", image: "img/company/15.png", year: 2022 },
+            { name: "Mr. Rikcy Gosain", category: "Manufacturing", image: "img/company/16.png", year: 2022 },
+            { name: "Mr. Vdit Aatrey", category: "Unicorn of the Year", image: "img/company/17.png", year: 2024 },
+            { name: "Mr. Sumanth", category: "AgriTech", image: "img/company/18.png", year: 2024 },
+            { name: "Mr. Balu Chowdary", category: "Mobile Retail", image: "img/company/19.png", year: 2024 },
+            { name: "Mr. Jawahar Doreswamy", category: "Education", image: "img/company/20.png", year: 2023 },
+            { name: "Mr. Allu Aravind", category: "Media and Entertainment", image: "img/company/21.png", year: 2023 },
+            { name: "Mr. Shailesh Chaturvedi", category: "Retail", image: "img/company/22.png", year: 2023 },
+            { name: "Maruthi Amardeep Sri Vatsavaya", category: "Aviation", image: "img/company/23.png", year: 2023 },
+            { name: "Mr. D. Sunil Reddy", category: "FMCG", image: "img/company/24.png", year: 2022 },
+            { name: "Mr. Satyanarayana Kotla", category: "Logistics", image: "img/company/25.png", year: 2022 },
+            { name: "Mr. Kalyan Swaroop", category: "Infrastructure", image: "img/company/26.png", year: 2022 },
+            { name: "Ajay Sakhamuri", category: "EdTech", image: "img/company/27.png", year: 2022 },
+            { name: "Mr. Murali Yadama", category: "Manufacturing", image: "img/company/28.png", year: 2024 },
+            { name: "Mr. Mahankali Srinivas Rao", category: "Entrepreneurship Enabler", image: "img/company/29.png", year: 2024 },
+            { name: "Mr. Chitturi Jagapati Rao", category: "Food and Agriculture", image: "img/company/30.png", year: 2023 },
+            { name: "Mr. Siddeek Ahmed", category: "Global Markets Expansion", image: "img/company/31.png", year: 2023 },
+            { name: "Sumanth Paturu", category: "Transformational Leadership", image: "img/company/32.png", year: 2024 }
+        ];
+
+        let filteredWinners = [...winnersData];
+        let currentYearFilter = 'all';
+        let currentIndustryFilter = 'all';
+        let currentSearchQuery = '';
+        let visibleCount = 8; // Show 8 cards initially
+        let isExpanded = false;
+
+        // DOM Elements
+        const winnersGrid = document.getElementById('winnersGrid');
+        const visibleCountEl = document.getElementById('visibleCount');
+        const totalCountEl = document.getElementById('totalCount');
+        const noResults = document.getElementById('noResults');
+        const industryFilter = document.getElementById('industryFilter');
+        const searchInput = document.getElementById('searchInput');
+        const showMoreBtn = document.getElementById('showMoreBtn');
+        const showLessBtn = document.getElementById('showLessBtn');
+        const showMoreContainer = document.getElementById('showMoreContainer');
+        const showLessContainer = document.getElementById('showLessContainer');
+        const filterTabs = document.querySelectorAll('.filter-tab');
+
+        // Template Function
+        function createWinnerCard(winner) {
+            return `
+                <div class="winner-card animate-in">
+                    <div class="winner-image">
+                        <img src="${winner.image}" alt="${winner.name}" loading="lazy">
+                    </div>
+                    <div class="winner-info">
+                        <div class="winner-category">${winner.category}</div>
+                        <h6 class="winner-name">${winner.name}</h6>
+                        <div class="winner-year">${winner.year}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Winners with Pagination
+        function renderWinners(winners = filteredWinners) {
+            winnersGrid.innerHTML = '';
+            
+            if (winners.length === 0) {
+                noResults.style.display = 'block';
+                winnersGrid.style.display = 'none';
+                showMoreContainer.style.display = 'none';
+                showLessContainer.style.display = 'none';
+            } else {
+                noResults.style.display = 'none';
+                winnersGrid.style.display = 'grid';
+                
+                const winnersToShow = isExpanded ? winners : winners.slice(0, visibleCount);
+                
+                winnersToShow.forEach((winner, index) => {
+                    setTimeout(() => {
+                        winnersGrid.innerHTML += createWinnerCard(winner);
+                    }, index * 30);
+                });
+                
+                // Show/hide pagination buttons
+                updatePaginationButtons(winners.length);
+            }
+            
+            updateResultsCount(winners.length);
+        }
+
+        // Update Pagination Buttons
+        function updatePaginationButtons(totalResults) {
+            if (totalResults <= visibleCount) {
+                showMoreContainer.style.display = 'none';
+                showLessContainer.style.display = 'none';
+            } else if (isExpanded) {
+                showMoreContainer.style.display = 'none';
+                showLessContainer.style.display = 'flex';
+            } else {
+                showMoreContainer.style.display = 'flex';
+                showLessContainer.style.display = 'none';
+            }
+        }
+
+        // Update Results Counter
+        function updateResultsCount(totalResults) {
+            const showing = isExpanded ? totalResults : Math.min(visibleCount, totalResults);
+            visibleCountEl.textContent = showing;
+            totalCountEl.textContent = totalResults;
+        }
+
+        // Search Function
+        function searchWinners(query) {
+            currentSearchQuery = query.toLowerCase();
+            applyFilters();
+        }
+
+        // Filter Functions
+        function filterByYear(year) {
+            currentYearFilter = year;
+            applyFilters();
+        }
+
+        function filterByIndustry(industry) {
+            currentIndustryFilter = industry;
+            applyFilters();
+        }
+
+        function applyFilters() {
+            filteredWinners = winnersData.filter(winner => {
+                const yearMatch = currentYearFilter === 'all' || winner.year.toString() === currentYearFilter;
+                const industryMatch = currentIndustryFilter === 'all' || winner.category === currentIndustryFilter;
+                const searchMatch = currentSearchQuery === '' || 
+                    winner.name.toLowerCase().includes(currentSearchQuery) ||
+                    winner.category.toLowerCase().includes(currentSearchQuery);
+                return yearMatch && industryMatch && searchMatch;
+            });
+            
+            // Reset expansion state when filters change
+            isExpanded = false;
+            renderWinners(filteredWinners);
+        }
+
+        // Event Listeners
+        filterTabs.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const filterValue = e.target.getAttribute('data-filter');
+                const filterType = e.target.getAttribute('data-type');
+                
+                if (filterType === 'year' || filterValue === 'all') {
+                    // Update active state for year buttons
+                    filterTabs.forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    
+                    filterByYear(filterValue);
+                    
+                    // Reset industry filter when changing year
+                    if (filterValue !== 'all') {
+                        industryFilter.value = 'all';
+                        currentIndustryFilter = 'all';
+                    }
+                }
+            });
+        });
+
+        industryFilter.addEventListener('change', (e) => {
+            filterByIndustry(e.target.value);
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            searchWinners(e.target.value);
+        });
+
+        showMoreBtn.addEventListener('click', () => {
+            isExpanded = true;
+            renderWinners(filteredWinners);
+        });
+
+        showLessBtn.addEventListener('click', () => {
+            isExpanded = false;
+            renderWinners(filteredWinners);
+            // Scroll back to top of section
+            document.querySelector('.siba-winners-section').scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderWinners();
+        });
+    </script>
+</body>
+</html>
